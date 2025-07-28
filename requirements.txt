@@ -1,0 +1,5 @@
+cryptography
+SQLAlchemy
+huggingface-hub
+python-dotenv
+tenacity
