@@ -1,6 +1,6 @@
-
 import os
 import io
+import pathlib
 from tenacity import retry, stop_after_attempt, wait_fixed
 from huggingface_hub import HfApi, HfFolder
 
@@ -18,7 +18,7 @@ def upload_file_to_hf(file_record_id: int, encrypted_data: bytes):
 
     try:
         api = HfApi()
-        repo_path = os.path.join(file_record.encrypted_file_path, file_record.encrypted_file_key)
+        repo_path = (pathlib.Path(file_record.encrypted_file_path) / file_record.encrypted_file_key).as_posix()
 
         api.upload_file(
             path_or_fileobj=io.BytesIO(encrypted_data),

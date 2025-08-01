@@ -3,3 +3,5 @@ SQLAlchemy
 huggingface-hub
 python-dotenv
 tenacity
+cryptography
+cryptexa
