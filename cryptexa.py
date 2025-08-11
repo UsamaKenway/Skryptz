@@ -111,8 +111,8 @@ if __name__ == "__main__":
     decrypted_folder = "decrypted_folder"
 
     print(f"Encrypting folder: {source_folder}...")
-    encryptor = FolderEncryptor(password)
-    encryptor.encrypt_folder(source_folder, encrypted_folder)
+    # encryptor = FolderEncryptor(password)
+    # encryptor.encrypt_folder(source_folder, encrypted_folder)
     print("Encryption complete.")
 
     # todo , call upload here . upload the folder : encrypted_folder

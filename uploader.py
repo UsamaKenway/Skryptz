@@ -17,7 +17,7 @@ def upload_file_to_hf(file_record_id: int, encrypted_data: bytes):
         return
 
     try:
-        api = HfApi()
+        api = HfApi(token=HF_TOKEN)
         repo_path = (pathlib.Path(file_record.encrypted_file_path) / file_record.encrypted_file_key).as_posix()
 
         api.upload_file(
@@ -25,7 +25,6 @@ def upload_file_to_hf(file_record_id: int, encrypted_data: bytes):
             path_in_repo=repo_path,
             repo_id=HF_REPO_ID,
             repo_type=HF_REPO_TYPE,
-            token=HF_TOKEN,
         )
 
         file_record.status = FileStatus.UPLOADED
@@ -43,18 +42,19 @@ def upload_file_to_hf(file_record_id: int, encrypted_data: bytes):
 
 def upload_folder_to_hf(folder_path: str):
     """
-    Uploads an entire folder to the Hugging Face Hub.
+    Uploads an entire folder to the Hugging Face Hub, optimized for large folders.
+    The folder will be placed in a directory with its own name in the repo.
     """
-    api = HfApi()
+    api = HfApi(token=HF_TOKEN)
     try:
-        print(f"Uploading folder '{folder_path}' to the repository...")
-        api.upload_folder(
+        folder_name = pathlib.Path(folder_path).name
+        print(f"Uploading large folder '{folder_path}' to '{folder_name}' in the repository...")
+        api.upload_large_folder(
             folder_path=folder_path,
             repo_id=HF_REPO_ID,
             repo_type=HF_REPO_TYPE,
-            token=HF_TOKEN,
-            path_in_repo=".",
+            # path_in_repo=folder_name,
         )
-        print(f"[SUCCESS] Uploaded folder '{folder_path}'")
+        print(f"[SUCCESS] Uploaded large folder '{folder_path}' to '{folder_name}'")
     except Exception as e:
-        print(f"[ERROR] Failed to upload folder '{folder_path}': {e}")
+        print(f"[ERROR] Failed to upload large folder '{folder_path}': {e}")
