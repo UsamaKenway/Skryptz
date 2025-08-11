@@ -39,3 +39,22 @@ def upload_file_to_hf(file_record_id: int, encrypted_data: bytes):
         raise
     finally:
         session.close()
+
+
+def upload_folder_to_hf(folder_path: str):
+    """
+    Uploads an entire folder to the Hugging Face Hub.
+    """
+    api = HfApi()
+    try:
+        print(f"Uploading folder '{folder_path}' to the repository...")
+        api.upload_folder(
+            folder_path=folder_path,
+            repo_id=HF_REPO_ID,
+            repo_type=HF_REPO_TYPE,
+            token=HF_TOKEN,
+            path_in_repo=".",
+        )
+        print(f"[SUCCESS] Uploaded folder '{folder_path}'")
+    except Exception as e:
+        print(f"[ERROR] Failed to upload folder '{folder_path}': {e}")

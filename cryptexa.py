@@ -96,10 +96,31 @@ class FolderEncryptor:
 
 
 if __name__ == "__main__":
-    password = ""
+    from config import ENCRYPTION_PASSWORD, SOURCE_FOLDER
+    from uploader import upload_folder_to_hf
 
+    if not ENCRYPTION_PASSWORD or not SOURCE_FOLDER:
+        raise ValueError("ENCRYPTION_PASSWORD and SOURCE_FOLDER must be set in the .env file")
+
+    if not os.path.isdir(SOURCE_FOLDER):
+        raise FileNotFoundError(f"Source folder not found: {SOURCE_FOLDER}")
+
+    password = ENCRYPTION_PASSWORD
+    source_folder = SOURCE_FOLDER
+    encrypted_folder = "encrypted_folder"
+    decrypted_folder = "decrypted_folder"
+
+    print(f"Encrypting folder: {source_folder}...")
     encryptor = FolderEncryptor(password)
-    encryptor.encrypt_folder("source_folder", "encrypted_folder")
+    encryptor.encrypt_folder(source_folder, encrypted_folder)
+    print("Encryption complete.")
 
+    # todo , call upload here . upload the folder : encrypted_folder
+    print(f"Uploading folder: {encrypted_folder}...")
+    upload_folder_to_hf(encrypted_folder)
+    print("Upload complete.")
+
+    print(f"Decrypting folder: {encrypted_folder}...")
     decryptor = FolderEncryptor(password)
-    decryptor.decrypt_folder("encrypted_folder", "decrypted_folder")
+    decryptor.decrypt_folder(encrypted_folder, decrypted_folder)
+    print("Decryption complete.")
